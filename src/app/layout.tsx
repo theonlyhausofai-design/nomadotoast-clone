@@ -1,20 +1,46 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const syne = localFont({
+  src: "../../public/fonts/syne-variable.woff2",
+  variable: "--font-syne",
+  display: "swap",
+  weight: "400 800",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const spaceMono = localFont({
+  src: [
+    {
+      path: "../../public/fonts/space-mono-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/space-mono-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../../public/fonts/space-mono-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-space-mono",
+  display: "swap",
+});
+
+const mangoGrotesque = localFont({
+  src: "../../public/fonts/MangoGrotesque-Bold.woff2",
+  variable: "--font-mango-grotesque",
+  display: "swap",
+  weight: "700",
 });
 
 export const metadata: Metadata = {
-  title: "Website Clone",
-  description: "Pixel-perfect website clone",
+  title: "Jo / NomadaToast - AI Website Recreation",
+  description: "Portfolio website recreation",
 };
 
 export default function RootLayout({
@@ -25,9 +51,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-theme="dark"
+      className={`${syne.variable} ${spaceMono.variable} ${mangoGrotesque.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

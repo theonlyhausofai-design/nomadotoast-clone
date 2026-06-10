@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-10T19:30:00Z",
+  "title": "Design System: Jo / NomadaToast",
+  "extensions": {
+    "colorMeta": {
+      "signal-blue": { "role": "primary", "displayName": "Signal Blue", "canonical": "oklch(75% 0.15 230)", "tonalRamp": ["oklch(15% 0.08 230)", "oklch(25% 0.10 230)", "oklch(35% 0.12 230)", "oklch(48% 0.14 230)", "oklch(60% 0.15 230)", "oklch(75% 0.15 230)", "oklch(85% 0.12 230)", "oklch(95% 0.06 230)"] },
+      "deep-black": { "role": "neutral", "displayName": "Deep Black", "canonical": "oklch(5% 0 0)", "tonalRamp": ["oklch(5% 0 0)", "oklch(10% 0.005 60)", "oklch(15% 0.008 60)", "oklch(22% 0.01 60)", "oklch(30% 0.01 60)", "oklch(42% 0.01 80)", "oklch(55% 0.01 80)", "oklch(70% 0.01 80)"] },
+      "warm-paper": { "role": "neutral", "displayName": "Warm Paper", "canonical": "oklch(95% 0.01 80)", "tonalRamp": ["oklch(15% 0.005 80)", "oklch(30% 0.008 80)", "oklch(42% 0.01 80)", "oklch(55% 0.01 80)", "oklch(70% 0.01 80)", "oklch(82% 0.01 80)", "oklch(90% 0.01 80)", "oklch(95% 0.01 80)"] },
+      "deep-teal": { "role": "secondary", "displayName": "Deep Teal", "canonical": "oklch(48% 0.14 240)", "tonalRamp": ["oklch(15% 0.06 240)", "oklch(25% 0.08 240)", "oklch(35% 0.10 240)", "oklch(48% 0.14 240)", "oklch(58% 0.14 240)", "oklch(68% 0.12 240)", "oklch(80% 0.08 240)", "oklch(92% 0.04 240)"] },
+      "charcoal-mute": { "role": "neutral", "displayName": "Charcoal Mute", "canonical": "oklch(42% 0.01 80)", "tonalRamp": [] },
+      "ember-border": { "role": "neutral", "displayName": "Ember Border", "canonical": "oklch(12% 0.01 60)", "tonalRamp": [] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Project titles in the projects list. Mango Grotesque at maximum impact." },
+      "headline": { "displayName": "Headline", "purpose": "Hero names, about section display text. Syne at viewport-responsive scale." },
+      "title": { "displayName": "Title", "purpose": "Section titles, card titles. Syne extra-bold." },
+      "body": { "displayName": "Body", "purpose": "Description paragraphs with generous line-height for dark backgrounds." },
+      "label": { "displayName": "Label", "purpose": "All metadata, timestamps, navigation, technical labels. Space Mono uppercase." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-expo-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Primary easing. Used on reveals, nav transitions, project transitions." },
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Secondary easing for simple state changes (opacity, color)." },
+      { "name": "arrow-sweep", "value": "clip-path polygon animation, 0.7s linear", "purpose": "Directional arrow reveal on hover for external links." },
+      { "name": "blink", "value": "opacity 1s step-start infinite", "purpose": "Clock colon blink." },
+      { "name": "scroller-bar", "value": "top -100% to 100%, 1.6s ease-in-out infinite", "purpose": "Scroll indicator animated bar." },
+      { "name": "chikachika", "value": "opacity flicker, 4s linear infinite", "purpose": "Loading counter strobe effect." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "980px" },
+      { "name": "large-desktop", "value": "1441px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Copy Email Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Primary CTA for contact. Solid blue, black text, uppercase mono.",
+      "html": "<button class=\"ds-btn-copy\">COPY<br>EMAIL</button>",
+      "css": ".ds-btn-copy { width: 10rem; height: 3.75rem; background: #30b8ff; border: solid 1px #30b8ff; color: #000; font-family: 'Space Mono', monospace; font-size: 0.8125rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; line-height: 1.15; cursor: pointer; transition: background 0.25s; } .ds-btn-copy:hover { background: oklch(82% 0.18 240deg); } .ds-btn-copy:focus-visible { outline: 2px solid #30b8ff; outline-offset: 4px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header navigation link. Mono, dimmed, brightens on hover.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\">PROJECTS</a>",
+      "css": ".ds-nav-link { display: inline-block; position: relative; color: #F0EDE8; font-family: 'Space Mono', monospace; font-size: max(12px, 0.75rem); letter-spacing: 0.05em; opacity: 0.5; transition: opacity 0.3s; text-decoration: none; } .ds-nav-link:hover { opacity: 1; } .ds-nav-link:focus-visible { opacity: 1; outline: 1px solid #30b8ff; outline-offset: 4px; }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Pill-shaped dark/light switch at footer bottom-left.",
+      "html": "<div class=\"ds-toggle-wrap\"><button class=\"ds-toggle\" type=\"button\"><span class=\"ds-toggle-thumb\"></span></button><span class=\"ds-toggle-label\">LIGHTS</span></div>",
+      "css": ".ds-toggle-wrap { display: inline-flex; align-items: center; gap: 6px; color: #F0EDE8; font-size: max(12px, 0.75rem); } .ds-toggle { position: relative; width: 28px; height: 14px; border-radius: 999px; border: 1px solid #F0EDE8; background: transparent; cursor: pointer; } .ds-toggle-thumb { position: absolute; top: 3px; left: 3px; width: 6px; height: 6px; border-radius: 50%; background: #F0EDE8; transition: transform 0.2s ease; } .ds-toggle:hover .ds-toggle-thumb { transform: translate(14px); } .ds-toggle-label { font-family: 'Syne', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }"
+    },
+    {
+      "name": "Award Badge",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Inline tag for award/QA status on project items.",
+      "html": "<span class=\"ds-badge ds-badge--hi\">Mirror QA - Layout preserved</span>",
+      "css": ".ds-badge { font-family: 'Space Mono', monospace; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3125rem 0.625rem; border: 1px solid #191513; color: #585551; white-space: nowrap; display: inline-block; transition: border-color 0.3s, color 0.3s; } .ds-badge--hi { border-color: #006aaa; color: #30b8ff; }"
+    },
+    {
+      "name": "Project Menu Item",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Full-width project list entry with massive display title and number.",
+      "html": "<a class=\"ds-project-item\" href=\"#\"><span class=\"ds-project-no\">01</span><span class=\"ds-project-title\">MIRROR LAB</span></a>",
+      "css": ".ds-project-item { position: relative; display: flex; align-items: baseline; gap: 1rem; padding-left: 2.5rem; color: #F0EDE8; opacity: 0.2; text-decoration: none; transition: opacity 0.3s; } .ds-project-item::before { content: ''; width: 0.3rem; height: 100%; background: #30b8ff; position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.3s; } .ds-project-item:hover { opacity: 1; } .ds-project-item:hover::before { opacity: 1; } .ds-project-item:hover .ds-project-no { color: #30b8ff; } .ds-project-no { font-family: 'Space Mono', monospace; font-size: 0.8125rem; letter-spacing: 0.04em; flex-shrink: 0; transition: color 0.3s; } .ds-project-title { font-family: 'mango-grotesque', sans-serif; font-size: 8.75rem; font-weight: 700; text-transform: uppercase; line-height: 0.85; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Motion Lab",
+    "overview": "A workshop where experimental energy meets technical rigor. Every demo, recreation, and motion proof is a lab experiment — methodical in execution, bold in presentation. The dark canvas is not atmosphere for its own sake; it's the controlled environment where work is tested under spotlights.\n\nThe system rejects flashy-without-substance spectacle. Every animation serves communication: a scroll indicator that teaches, a hover state that reveals, a transition that carries the eye. It also rejects generic agency templates — cream backgrounds, identical card grids, stock imagery. This portfolio proves precision through its own execution; sloppy portfolio = no credibility.\n\nThe aesthetic sits between terminal-native technical UI and theatrical showmanship. Monospace metadata labels carry engineering credibility. Display-weight Mango Grotesque titles demand attention. The blue accent — a single, committed signal color — threads through both as the studio's voice.",
+    "keyCharacteristics": [
+      "Near-black void as canvas, not decoration",
+      "Three-font system pairing contrast axes: display condensed + variable weight workhorse + monospace technical",
+      "Single accent color used with restraint — signal, not saturation",
+      "Opacity as the primary interaction language (0.2 → 1.0 on hover)",
+      "Clip-path and transform-driven motion over layout animation",
+      "Hidden scrollbars, Lenis smooth scroll, WebGL background layer"
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Signal Blue is the only saturated color in the system. Its rarity is the point. If a second accent appears, the system has drifted.", "section": "colors" },
+      { "name": "The Territory Rule", "body": "Each font owns its lane. Mango Grotesque never appears at body size. Syne never goes monospace. Space Mono never goes display-large. Mixing lanes destroys the contrast that makes the pairing work.", "section": "typography" },
+      { "name": "The No Shadow Rule", "body": "This system has zero box-shadows. Depth comes from opacity layering and z-index stacking. If you reach for box-shadow, you've left the lab.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use opacity transitions (0.2 → 1.0) as the primary hover language.",
+      "Do use Space Mono for all metadata, timestamps, and structural labels.",
+      "Do use clip-path animations (arrowSweep, inset reveals) over opacity fades for directional motion.",
+      "Do maintain the z-index hierarchy: WebGL (0) → content (1) → footer (600) → header (1000) → overlays (9997+).",
+      "Do use Ember Border (#191513) for structural dividers.",
+      "Do test text contrast against Deep Black."
+    ],
+    "donts": [
+      "Don't add a second saturated color. Signal Blue is the only accent.",
+      "Don't use box-shadows.",
+      "Don't use Mango Grotesque at sizes below 3rem.",
+      "Don't make motion gratuitous — substance over spectacle.",
+      "Don't use cream/sand/beige backgrounds.",
+      "Don't use identical card grids.",
+      "Don't default to bounce or elastic easing. Use cubic-bezier(0.16, 1, 0.3, 1)."
+    ]
+  }
+}

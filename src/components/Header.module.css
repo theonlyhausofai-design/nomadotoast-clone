@@ -1,0 +1,130 @@
+.header {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.25rem 2.5rem;
+  z-index: 200;
+  transition: visibility 0.3s, opacity 0.3s;
+}
+
+.headerHidden {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex: 1;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navLeft {
+  justify-content: flex-start;
+}
+
+.navRight {
+  justify-content: flex-end;
+}
+
+.navHidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.logo {
+  width: 1.8rem;
+  flex-shrink: 0;
+  color: var(--col-white, #fff);
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.link {
+  display: inline-block;
+  position: relative;
+  color: var(--col-white, #fff);
+  font-family: var(--font-space-mono, "Space Mono", monospace);
+  font-size: max(12px, 0.75rem);
+  letter-spacing: 0.05em;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link:hover,
+.link:focus-visible,
+.linkCurrent {
+  opacity: 1;
+}
+
+.link:focus-visible {
+  outline: 1px solid var(--col-blue);
+  outline-offset: 4px;
+}
+
+.logo:focus-visible {
+  outline: 1px solid var(--col-blue);
+  outline-offset: 4px;
+}
+
+.menuButton {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--col-white, #fff);
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuButton:focus-visible {
+  outline: 1px solid var(--col-blue);
+  outline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .header {
+    padding: 1.25rem;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .logo {
+    width: 1.4rem;
+  }
+
+  .link {
+    font-size: max(14px, 0.875rem);
+    opacity: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+}
